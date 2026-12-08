@@ -1,0 +1,109 @@
+---
+title: "A static treatment-exposure workflow with spdid"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{A static treatment-exposure workflow with spdid}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Motivation
+
+Spatially connected units may respond both to a policy assigned to themselves
+and to policies assigned to their neighbors. The `spdid` package implements the
+**static** treatment-exposure design and estimation workflow of Chagas (2026),
+<https://doi.org/10.1111/jors.70105>. A substantive exposure mechanism must be
+chosen by the analyst. Computing exposure is not a test of causal validity.
+
+The main objects separate panel design, the mapping of sources to receiving
+units, the resulting exposure states, support diagnostics, estimation, and
+inference. The full example below is synthetic. It does not use London ULEZ
+observations or any external data.
+
+# A deterministic synthetic example
+
+The package includes a tested, reproducible workflow under `inst/validation`.
+This example contains 12 physical units over eight periods and known conditional
+coefficients for treatment, treated exposure, untreated exposure and an
+observed control. Noise is orthogonalized to the synthetic design so
+coefficients can be checked against known values.
+
+```{r synthetic, eval=TRUE}
+library(spdid)
+stopifnot(requireNamespace("fixest", quietly = TRUE))
+workflow_path <- system.file("validation", "I7_02_SYNTHETIC_WORKFLOW.R",
+                             package = "spdid", mustWork = TRUE)
+workflow_env <- new.env(parent = baseenv())
+sys.source(workflow_path, envir = workflow_env)
+example <- workflow_env$spdid_i7_synthetic_workflow()
+stopifnot(example$fit$estimation$nobs == 96L)
+knitr::kable(example$coefficient_table)
+```
+
+# Exposure definition and design support
+
+For a weight matrix whose rows index receiving units and columns index
+sources, `S_it = sum_j w_ij D_jt`. The four `D`/positive-`S` states are
+`00`, `01`, `10`, and `11`. They are descriptive categories, not automatic
+causal-control assignments. Row normalization and handling of structural
+zero rows are explicit.
+
+`diagnose_support()` distinguishes descriptive support (state counts and
+exposure distributions) from support conditional on the complete regression
+specification. The latter uses Frisch–Waugh–Lovell residualization and reports
+unit-level contributions and an effective concentration diagnostic. This
+quantity is **not** a correction to the number of clusters.
+
+```{r support, eval=TRUE}
+stopifnot(inherits(example$support, "exposure_support"))
+print(class(example$support))
+```
+
+# Static model and inference
+
+The unrestricted static specification is
+
+\[
+Y_{it}=\mu_i+\delta_t+X'_{it}\gamma+\beta^d D_{it}
+       +\beta^t D_{it}S_{it}+\beta^u(1-D_{it})S_{it}+\varepsilon_{it}.
+\]
+
+The package also implements a no-exposure model (`D` only) and a restricted
+model (`D` and `S` with a common exposure slope). Estimation uses `fixest`
+with analyst-specified effects and optional controls. Standard errors are
+clustered on the analyst-declared physical unit, and a Wald test of the two
+exposure slopes uses their full joint covariance.
+
+```{r inference, eval=TRUE}
+knitr::kable(example$wald)
+knitr::kable(example$conditional_effects)
+```
+
+# Interpretation and limitations
+
+The conditional effects from the unrestricted model are
+\(\tau_{11}(s)=\beta^d+s\beta^t\) and
+\(\tau_{01}(s)=s\beta^u\). These are not automatically aggregate
+policy effects. Computation of the mapping, availability of the four
+states, or numerical estimability alone do not establish causal identification.
+
+Version 0.1.0 does **not** implement stacked dynamic estimators, Conley
+spatial-HAC inference, spatial block bootstrap, or automated ranking of
+alternative exposure matrices. The full benchmark ULEZ data remain external
+and are described in the package's `inst/validation` documentation.
+
+# Reproducibility
+
+```{r session, eval=TRUE}
+cat("spdid:", as.character(utils::packageVersion("spdid")), "\n")
+print(R.version.string)
+```
+
+Scientific reference: Chagas, André Luis Squarize (2026), *Treatment, Exposure,
+and Spatial Counterfactuals in Regional Policy Evaluation: A Framework for
+Impact Analysis with Spatial Spillovers*, *Journal of Regional Science*,
+<https://doi.org/10.1111/jors.70105>.

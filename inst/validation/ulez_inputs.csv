@@ -1,0 +1,6 @@
+filename,role,stage
+laqn_full_monthly_no2_2016_2024.csv,Monthly monitoring station outcome panel,I1
+laqn_station_ulez_assignment.csv,Monitoring station coordinates and ULEZ treatment,I1
+ulez_2019.gpkg,ULEZ geographical boundary 2019,I2
+ulez_2021.gpkg,ULEZ geographical boundary 2021,I2
+ulez_2023.gpkg,ULEZ geographical boundary 2023,I2

@@ -1,0 +1,9 @@
+# The software does not yet have its own DOI; cite the methods article.
+bibentry(
+  bibtype = "Article",
+  title = "Treatment, Exposure, and Spatial Counterfactuals in Regional Policy Evaluation: A Framework for Impact Analysis with Spatial Spillovers",
+  author = person(given = "Andre Luis Squarize", family = "Chagas"),
+  journal = "Journal of Regional Science",
+  year = "2026",
+  doi = "10.1111/jors.70105"
+)
