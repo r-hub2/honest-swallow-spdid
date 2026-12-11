@@ -28,10 +28,12 @@ The restricted model replaces the last two terms with a single common
 exposure slope \eqn{\beta^r S_{it}}. The no-exposure model uses own treatment
 only. Full-rank regressors and exact sample size are enforced; fixed-effect
 singletons and any other silently discarded rows result in an error. The
-underlying \code{fixest} object is included only for later inference in I5.}
+underlying \code{fixest} object is retained for later calls to
+\code{exposure_inference()}.}
 \value{An \code{exposure_fit} with \code{estimation$model_object}, standardized
 \code{estimation$coefficients}, actual \code{sample_rows} and \code{sample_keys}.
-The \code{effects} and \code{inference} blocks remain empty until Gate I5.}
+The \code{effects} and \code{inference} blocks remain empty until the
+researcher requests inference or conditional effects.}
 \examples{
 \dontrun{
 # with_exposure must be an exposure_design produced by add_exposure()

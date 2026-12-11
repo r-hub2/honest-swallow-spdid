@@ -603,18 +603,50 @@ levels</td>
 automatically aggregate policy effects. Computation of the mapping,
 availability of the four states, or numerical estimability alone do not
 establish causal identification.</p>
-<p>Version 0.1.0 does <strong>not</strong> implement stacked dynamic
-estimators, Conley spatial-HAC inference, spatial block bootstrap, or
-automated ranking of alternative exposure matrices. The full benchmark
-ULEZ data remain external and are described in the package’s
-<code>inst/validation</code> documentation.</p>
+<p>This static implementation does <strong>not</strong> implement
+stacked dynamic estimators, Conley spatial-HAC inference, spatial block
+bootstrap, or automated ranking of alternative exposure matrices. The
+full benchmark ULEZ data remain external and are described in the
+package’s <code>inst/validation</code> documentation.</p>
+</div>
+<div id="optional-interfaces-introduced-in-version-0.1.1" class="section level1">
+<h1>Optional interfaces introduced in version 0.1.1</h1>
+<p>The dense FWL support backend remains the default. For identifying
+support, <code>diagnose_support(..., backend = &quot;scalable&quot;)</code> uses
+weighted fixed-effect absorption and sparse/graph FE rank recovery,
+while <code>backend = &quot;auto&quot;</code> selects it when the nominal dense
+design exceeds the <code>max_dense_bytes</code> guard. The guard is
+<em>not</em> peak RAM. The effective-unit index summarizes residualized
+variation concentration; it is not a count of independent clusters.</p>
+<p>On the unrestricted model, <code>exposure_effects()</code> can also
+compute the same-exposure treated-minus-untreated contrast <span class="math inline">\(\Delta_D(s) = \beta^d + s(\beta^t -
+\beta^u)\)</span>. The contrast uses the complete named covariance of
+<code>D</code>, <code>DS</code>, and <code>US</code> and requires
+explicit <code>include_delta_D = TRUE</code>; the legacy default is
+<code>FALSE</code>.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># &#39;example&#39; is created in the synthetic chunk above.</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>with_contrast <span class="ot">&lt;-</span> <span class="fu">exposure_effects</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  example<span class="sc">$</span>fit, <span class="at">s =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">population =</span> <span class="st">&quot;Synthetic receivers from the estimation sample&quot;</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">include_delta_D =</span> <span class="cn">TRUE</span>, <span class="at">support_radius =</span> <span class="dv">0</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>)</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="fu">subset</span>(with_contrast<span class="sc">$</span>effects<span class="sc">$</span>results, effect <span class="sc">==</span> <span class="st">&quot;delta_D&quot;</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>with_contrast<span class="sc">$</span>effects<span class="sc">$</span>delta_D_support</span></code></pre></div>
+<p>The <code>scale = &quot;log_points&quot;</code> label is retained for API
+compatibility; when the outcome is measured in levels, it denotes the
+original linear-effect scale and <strong>not</strong> a log effect.</p>
+<p>The overlap diagnostic uses the <strong>actual estimation
+sample</strong> and reports observations and distinct physical units. It
+does not filter observations or certify causal comparability. Levels
+outside the observed common exposure range produce a warning, but the
+effect calculation is retained.</p>
 </div>
 <div id="reproducibility" class="section level1">
 <h1>Reproducibility</h1>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;spdid:&quot;</span>, <span class="fu">as.character</span>(utils<span class="sc">::</span><span class="fu">packageVersion</span>(<span class="st">&quot;spdid&quot;</span>)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; spdid: 0.1.0</span></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">print</span>(R.version.string)</span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;R version 4.5.1 (2025-06-13 ucrt)&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;spdid:&quot;</span>, <span class="fu">as.character</span>(utils<span class="sc">::</span><span class="fu">packageVersion</span>(<span class="st">&quot;spdid&quot;</span>)), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; spdid: 0.1.1</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">print</span>(R.version.string)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;R version 4.5.1 (2025-06-13 ucrt)&quot;</span></span></code></pre></div>
 <p>Scientific reference: Chagas, André Luis Squarize (2026),
 <em>Treatment, Exposure, and Spatial Counterfactuals in Regional Policy
 Evaluation: A Framework for Impact Analysis with Spatial

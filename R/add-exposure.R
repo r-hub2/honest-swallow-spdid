@@ -6,7 +6,7 @@
 #'   rather than row order. Missing source-period assignments are an error,
 #'   never silently interpreted as untreated sources. No controls are chosen.
 #' @param design An `exposure_design`.
-#' @param map An `exposure_map` (fixed W in I2-01).
+#' @param map An `exposure_map` with a fixed spatial weight matrix.
 #' @param name Mapping name, default `"benchmark"`.
 #' @param exposure_threshold Nonnegative threshold for binary exposed status.
 #' @param replace Allow explicitly replacing a prior exposure in the returned
@@ -36,7 +36,7 @@ add_exposure <- function(design, map, name = "benchmark",
     stop("An exposure is already attached; use `replace = TRUE` explicitly.", call. = FALSE)
   }
   if (!is.null(map$time)) {
-    stop("Time-varying W is not implemented in Gate I2-01.", call. = FALSE)
+    stop("Time-varying spatial weight matrices are not supported; supply a fixed W.", call. = FALSE)
   }
 
   f <- design$fields

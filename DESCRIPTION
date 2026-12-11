@@ -1,6 +1,6 @@
 Package: spdid
 Title: Spatial Exposure Designs for Difference-in-Differences
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: person(given = "Andre Luis Squarize", family = "Chagas", role = c("aut", "cre"), email = "achagas@usp.br")
 Description: Implements explicit spatial treatment-exposure designs for
     panel data, based on the framework of Chagas (2026)
@@ -8,7 +8,9 @@ Description: Implements explicit spatial treatment-exposure designs for
     states, researcher-specified spatial weights and optional geography,
     descriptive and identifying-support diagnostics, and the original three
     static fixed-effects specifications with clustered inference and
-    conditional effects. The London ULEZ illustration uses external data.
+    conditional effects, including an optional same-exposure treatment
+    contrast, and an opt-in scalable FWL support backend. The London ULEZ
+    illustration uses external data.
     Dynamic estimators and spatial HAC are outside the current scope.
 License: GPL-3
 URL: https://github.com/a-chagas/spdid
@@ -21,6 +23,6 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 RoxygenNote: 7.3.2
 NeedsCompilation: no
-Packaged: 2026-12-08 12:55:04 UTC; andre.chagas
+Packaged: 2026-12-11 14:49:56 UTC; andre.chagas
 Author: Andre Luis Squarize Chagas [aut, cre]
 Maintainer: Andre Luis Squarize Chagas <achagas@usp.br>

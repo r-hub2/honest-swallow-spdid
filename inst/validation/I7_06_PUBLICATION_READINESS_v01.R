@@ -1,3 +1,5 @@
+# LEGACY ONLY: pinned to spdid 0.1.0; not a 0.1.1 release gate.
+# Retained verbatim below for historical provenance; do not invoke on 0.1.1.
 # I7.06: verify release metadata + locked core. Does NOT create/publish a repo.
 spdid_i7_publication_readiness <- function(
     package_dir = "G:/Meu Drive/Trabalhos academicos/spdid",

@@ -20,6 +20,16 @@ print(class(example$support))
 knitr::kable(example$wald)
 knitr::kable(example$conditional_effects)
 
+## ----optional-contrast, eval=FALSE--------------------------------------------
+# # 'example' is created in the synthetic chunk above.
+# with_contrast <- exposure_effects(
+#   example$fit, s = c(0, 0.5),
+#   population = "Synthetic receivers from the estimation sample",
+#   include_delta_D = TRUE, support_radius = 0
+# )
+# subset(with_contrast$effects$results, effect == "delta_D")
+# with_contrast$effects$delta_D_support
+
 ## ----session, eval=TRUE-------------------------------------------------------
 cat("spdid:", as.character(utils::packageVersion("spdid")), "\n")
 print(R.version.string)

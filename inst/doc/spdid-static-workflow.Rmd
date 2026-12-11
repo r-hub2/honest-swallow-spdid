@@ -91,10 +91,43 @@ The conditional effects from the unrestricted model are
 policy effects. Computation of the mapping, availability of the four
 states, or numerical estimability alone do not establish causal identification.
 
-Version 0.1.0 does **not** implement stacked dynamic estimators, Conley
-spatial-HAC inference, spatial block bootstrap, or automated ranking of
+This static implementation does **not** implement stacked dynamic estimators,
+Conley spatial-HAC inference, spatial block bootstrap, or automated ranking of
 alternative exposure matrices. The full benchmark ULEZ data remain external
 and are described in the package's `inst/validation` documentation.
+
+# Optional interfaces introduced in version 0.1.1
+
+The dense FWL support backend remains the default. For identifying support,
+`diagnose_support(..., backend = "scalable")` uses weighted fixed-effect
+absorption and sparse/graph FE rank recovery, while `backend = "auto"` selects
+it when the nominal dense design exceeds the `max_dense_bytes` guard. The
+guard is *not* peak RAM. The effective-unit index summarizes residualized
+variation concentration; it is not a count of independent clusters.
+
+On the unrestricted model, `exposure_effects()` can also compute the
+same-exposure treated-minus-untreated contrast
+\(\Delta_D(s) = \beta^d + s(\beta^t - \beta^u)\). The contrast uses the
+complete named covariance of `D`, `DS`, and `US` and requires explicit
+`include_delta_D = TRUE`; the legacy default is `FALSE`.
+
+```{r optional-contrast, eval=FALSE}
+# 'example' is created in the synthetic chunk above.
+with_contrast <- exposure_effects(
+  example$fit, s = c(0, 0.5),
+  population = "Synthetic receivers from the estimation sample",
+  include_delta_D = TRUE, support_radius = 0
+)
+subset(with_contrast$effects$results, effect == "delta_D")
+with_contrast$effects$delta_D_support
+```
+
+The `scale = "log_points"` label is retained for API compatibility; when the outcome is measured in levels, it denotes the original linear-effect scale and **not** a log effect.
+
+The overlap diagnostic uses the **actual estimation sample** and reports
+observations and distinct physical units. It does not filter observations
+or certify causal comparability. Levels outside the observed common
+exposure range produce a warning, but the effect calculation is retained.
 
 # Reproducibility
 

@@ -1,4 +1,4 @@
-# Gate I1: hand-maintained until package tooling is available.
+# Explicit exports and S3 registrations; preserve stable public API.
 export(exposure_design)
 export(exposure_map)
 export(add_exposure)

@@ -1,3 +1,14 @@
+# ARCHIVED historical I6.05 procedure — not a spdid 0.1.1 release check
+
+**Status:** historical development-only procedure pinned to `0.1.0.9012`.
+The private paths in the preserved instructions below are archival examples,
+not supported defaults or installation instructions. **Do not run this script
+on the installed 0.1.1 package.** Use `README_I7_WORKFLOWS.md` for the portable
+current workflow and `G6_02_RELEASE_READINESS.md` for the distribution gate.
+External ULEZ datasets must be provided with appropriate access rights.
+
+---
+
 # I6 - Static ULEZ validation (external benchmark, read-only)
 
 **Version:** `spdid 0.1.0.9012` candidate; no I6 approval is presumed.

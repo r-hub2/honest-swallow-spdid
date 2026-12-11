@@ -1,3 +1,71 @@
+# spdid 0.1.1 — G6.02 documentary release-candidate successor (unpublished; 2026-12-11)
+
+- Updated public README, vignette sources and workflow instructions to distinguish
+  completed **G4/G5** checks from validation required for the new G6.02 bytes.
+  Previous G4.01 source passed testthat, G2 14/14, G3 10/10, independent
+  QR 10/10, baseline parity 122/122, benchmarks 5/5, and `R CMD check
+  --as-cran` with 0 ERROR, 0 WARNING and 2 NOTE on Windows R 4.5.1.
+- Marked I6.05/I7.05/I7.06 executable checks as **legacy only**, pinned to
+  historical versions, and documented an installed-package, path-portable
+  synthetic/optional external-data workflow. These legacy tools are not
+  replacements for the 0.1.1 validation gate.
+- Corrected historical gate phrasing in `exposure_design` help and the
+  NAMESPACE comment; exported API, S3 registrations and all `R/` implementation
+  files are unchanged from the technically validated G4.01 candidate.
+- No physical `LICENSE` file is required by the declared `License: GPL-3`;
+  the older 0.1.0.9014 NEWS note describes its historical kit, not the
+  current 0.1.1 source tarball.
+- Two ULEZ external-data skips remain explicit; Windows-only evidence does
+  not establish Linux/macOS compatibility. This new documentary candidate
+  requires fresh testthat, independent QA, build/check and platform review.
+- The 0.1.0 CRAN submission was pending manual inspection as of the latest
+  11 December 2026 status check; no 0.1.1 GitHub/CRAN publication is approved.
+
+# spdid 0.1.1 — Gate 4 documentation/API candidate (unpublished; 2026-12-11)
+
+- Added README.md with self-contained synthetic example, FWL backend selection,
+  same-exposure treatment contrast, support flags, limitations and API contracts.
+- Updated package/help pages, release notes and historical Gate I2/I4/I5 user
+  messages. Kept defaults, argument signatures, S3 registrations, algorithms,
+  sample rules, covariance formula and numerical estimands unchanged.
+- Retained registered structural `print.exposure_aggregate` and
+  `print.exposure_stress`: constructors exist, but no public aggregation or
+  stress-estimation API is released in this candidate.
+- Updated source vignette and bundled Rmd; the precompiled HTML and vignette
+  cache require regeneration by a fresh R CMD build before distribution.
+- Layered Gate 4 integrity manifest on frozen Gate 3 evidence; no historical
+  hash manifests or baseline 0.1.0 files overwritten.
+- This Gate 4 candidate needs renewed testthat, analytical QA, package build
+  and R CMD check --as-cran. No spdid 0.1.1 GitHub push/tag, CRAN resubmission or manuscript edits.
+
+# spdid 0.1.1 — Gate 3 candidate (unpublished; 2026-12-10)
+
+- Optional same-exposure treated-minus-untreated contrast, `delta_D(s)`, in
+  `exposure_effects(..., include_delta_D = TRUE)` for the unrestricted model;
+  original calls, effect rows and output fields are preserved by default.
+- Complete joint covariance, name-aligned L=(1,s,-s), and existing t/normal/JRS
+  confidence conventions with exact-percent transformation if explicitly valid.
+- Descriptive common-exposure-range and researcher-defined local support
+  diagnostics, computed on actual estimation rows. Warn outside the common range
+  without dropping observations; neither flag constitutes causal identification.
+- Gate 3 software candidate requires fresh package tests and analytical QA.
+  No article JSS, GitHub release, CRAN submission or baseline changes.
+
+# spdid 0.1.1 — development integration candidate (2026-12-10)
+
+- Opt-in scalable FWL support backend: weighted FE absorption via fixest,
+  WLS for nuisance regressors, and graph/sparse-QR recovery of nuisance rank.
+- Adds `backend = "dense" | "scalable" | "auto"` to `diagnose_support()`;
+  original dense default is maintained. `max_dense_bytes` remains the nominal
+  dense-memory guard and is not interpreted as real peak RAM.
+- Preserves the exact explicit-sample policy, selected-row order, residuals,
+  weighted residual energy, effective-unit shares, and dimensional diagnostics
+  by design, subject to Gate 2.04 candidate R tests and full-package checks.
+- Previous isolated probes: G2.01 33/33; G2.02 14/14; G2.03 5/5 on a
+  72,000-row core. These are NOT full package test results.
+- This is an UNRELEASED/UNPUBLISHED candidate; no GitHub push, CRAN submission
+  or JSS manuscript changes are authorized.
+
 # spdid 0.1.0 — stable release candidate (2026-12-07)
 
 - First stable *candidate* for the static treatment-exposure workflow.

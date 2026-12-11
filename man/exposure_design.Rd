@@ -15,8 +15,9 @@
 \item{time_frequency}{Optional supplied period-frequency description.}
 \item{provenance}{Optional metadata list.}
 }
-\description{Constructs an S3 exposure_design with I1 structural validation of
-  the research design. Exposure is deliberately not calculated in Gate I1.}
+\description{Constructs an S3 exposure_design with structural validation of
+  the research design. Spatial exposure is computed separately by
+  \code{add_exposure()} using an explicitly declared \code{exposure_map}.}
 \value{An \code{exposure_design} S3 object.}
 \details{The constructor rejects duplicate unit-period keys, contradictory
   treatment values at assignment-unit-period level, and reversals in absorbing

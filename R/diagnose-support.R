@@ -26,10 +26,18 @@
 #' @param overlap_probs Central quantile range for positive-S overlap between
 #'   currently treated and currently untreated observations.
 #' @param tol Relative numerical threshold for zero FWL residual energy.
-#' @param max_dense_bytes Maximum nominal dense projection-matrix size; errors
-#'   rather than attempting a potentially unsafe allocation. High-dimensional
-#'   fixed effects can be supported by later computational backends without
-#'   changing the FWL definition.
+#' @param max_dense_bytes Maximum nominal dense design-matrix size in bytes.
+#'   The dense backend errors if the limit is exceeded; the scalable backend
+#'   does not build that matrix. This argument is not a peak-memory limit.
+#' @param backend One of `dense` (the historical backend and default),
+#'   `scalable` (weighted FE absorption and sparse/graph FE rank), or `auto`
+#'   (choose scalable when the dense nominal matrix exceeds the limit).
+#' @param tol_fe Iterative fixed-effect absorption tolerance (scalable only).
+#' @param rank_tol Sparse QR tolerance for 3+ fixed effects (scalable only).
+#' @param fe_max_iter Maximum fixed-effect absorption iterations (scalable only).
+#' @param max_sparse_nnz Limit on nonzero entries of the sparse FE rank
+#'   matrix for 3+ fixed effects; QR fill-in can still require more memory.
+
 #' @return An S3 `exposure_support` with `raw`, `distribution`, `residualized`,
 #'   `effective`, and provenance. Undefined quantities are NA, not zero.
 #' @export
@@ -47,8 +55,12 @@ diagnose_support <- function(design,
                              specification = NULL, rare_n = 5L,
                              quantile_probs = c(0, .05, .25, .5, .75, .95, 1),
                              overlap_probs = c(.05, .95),
-                             tol = 1e-10, max_dense_bytes = 512 * 1024^2) {
+                             tol = 1e-10, max_dense_bytes = 512 * 1024^2,
+                             backend = c("dense", "scalable", "auto"),
+                             tol_fe = 1e-10, rank_tol = 1e-10,
+                             fe_max_iter = 5000L, max_sparse_nnz = 5e7) {
   level <- match.arg(level)
+  backend <- match.arg(backend)
   validate_exposure_design(design)
   if (is.null(design$exposure) ||
       !inherits(design$exposure$states, "exposure_states")) {
@@ -104,8 +116,34 @@ diagnose_support <- function(design,
     dist <- .spdid_support_distribution(st, quantile_probs, overlap_probs)
   }
   if (level %in% c("identifier", "effective")) {
-    ident <- .spdid_support_identifier(design, st, specification,
-                                       tol, max_dense_bytes)
+    selected_backend <- backend
+    if (backend == "auto") {
+      selected_backend <- if (.spdid_fwl_would_exceed_dense(
+          design, specification, max_dense_bytes)) "scalable" else "dense"
+    }
+    if (selected_backend == "dense") {
+      ident <- .spdid_support_identifier(design, st, specification,
+                                         tol, max_dense_bytes)
+    } else {
+      for (v in list(tol_fe, rank_tol)) {
+        if (!is.numeric(v) || length(v) != 1L || is.na(v) ||
+            !is.finite(v) || v <= 0)
+          stop("Scalable FWL tolerances must be positive finite scalars.",
+               call. = FALSE)
+      }
+      if (!is.numeric(fe_max_iter) || length(fe_max_iter) != 1L ||
+          is.na(fe_max_iter) || !is.finite(fe_max_iter) ||
+          fe_max_iter < 1 || fe_max_iter != floor(fe_max_iter))
+        stop("fe_max_iter must be a positive integer.", call. = FALSE)
+      if (!is.numeric(max_sparse_nnz) || length(max_sparse_nnz) != 1L ||
+          is.na(max_sparse_nnz) || !is.finite(max_sparse_nnz) ||
+          max_sparse_nnz < 1)
+        stop("max_sparse_nnz must be positive and finite.", call. = FALSE)
+      part <- .spdid_fwl_residualized(
+        design, specification, tol, tol_fe, fe_max_iter,
+        rank_tol, max_sparse_nnz)
+      ident <- part$residualized
+    }
   }
   if (level == "effective") {
     eff <- .spdid_support_effective(ident, st, as.character(d[[f$unit]]))
@@ -125,6 +163,10 @@ diagnose_support <- function(design,
       ident$specification else NULL,
     note = "Diagnostic only: 00 is not an automatically selected control group."
   )
+  if (level %in% c("identifier", "effective") &&
+      selected_backend == "scalable") {
+    attr(ans, "g2_backend_diagnostics") <- part$diagnostics
+  }
   ans
 }
 

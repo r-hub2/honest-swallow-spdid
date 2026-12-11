@@ -10,8 +10,8 @@
 #'   the object's map has no geometry attached.
 #' @param geometry_id Explicit ID column when supplying separate geometry.
 #' @param type One of `"exposure"`, `"states"`, `"treatment"`, `"connectivity"`,
-#'   or `"support"`. `"support"` requires externally supplied named numeric values
-#'   until support diagnostics are implemented in Gate I3.
+#'   or `"support"`. `"support"` requires explicitly supplied named numeric
+#'   values; no support metric is selected automatically.
 #' @param time Required for designs containing multiple periods; the selected
 #'   period must exist in the exposure states.
 #' @param values Named numeric vector, required for type `"support"` only.

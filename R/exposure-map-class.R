@@ -21,8 +21,8 @@
 #'
 #' @param object A previously constructed S3 `exposure_map` object.
 #' @return Invisibly TRUE; errors for malformed matrices, IDs, or metadata.
-#' @details Gate I1 implements *structural* validation; Gate I2 implements
-#'    public spatial construction and row normalization.
+#' @details Validates structural properties of a user-supplied or constructed
+#'    spatial mapping, including dimensions, identifiers and normalization.
 #' @export
 validate_exposure_map <- function(object) {
   if (!inherits(object, "exposure_map")) {

@@ -1,3 +1,5 @@
+# LEGACY ONLY: pinned to spdid 0.1.0.9013; not a 0.1.1 release gate.
+# Retained verbatim below for historical provenance; do not invoke on 0.1.1.
 # Gate I7.05 -- source package and release audit; standalone and non-destructive.
 # Requires the user to invoke spdid_i7_release_audit() explicitly.
 # It does NOT source the original JRS replication or rewrite I6.05 evidence.

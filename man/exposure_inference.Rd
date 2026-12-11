@@ -12,9 +12,9 @@ exposure_inference(fit, cluster = NULL, ssc = NULL, level = 0.95,
 \item{level}{Confidence level in (0,1).}
 \item{ci_method}{Student-t, normal-quantile, or JRS 1.96 for 95 percent.}
 }
-\description{Computes complete joint covariance and clustered coefficient inference via fixest, without refitting point estimates.}
+\description{Computes complete joint covariance and clustered coefficient inference via \code{fixest}, without refitting point estimates.}
 \details{Default SSC uses K.adj=TRUE, K.fixef="nonnested", G.adj=TRUE, G.df="min", t.df="min", K.exact=FALSE. All p-values use fixest's cluster-t convention. Confidence interval method changes endpoints only. Two-way clustering must be explicitly requested. No causal-adequacy assertion is made.}
-\value{A new exposure_fit with inference$vcov, inference$coefficients, inference$df_t and cluster metadata.}
+\value{A new \code{exposure_fit} with \code{inference$vcov}, \code{inference$coefficients}, \code{inference$df_t} and cluster metadata.}
 \examples{
 # Call on an exposure_fit estimated with estimate_exposure().
 }

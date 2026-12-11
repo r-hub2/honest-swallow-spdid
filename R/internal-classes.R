@@ -11,7 +11,7 @@
   .spdid_validate_binary(data$D, "D")
   .spdid_validate_binary(data$E, "E")
   if (!is.numeric(data$S) || anyNA(data$S) || any(!is.finite(data$S)) || any(data$S < 0)) {
-    stop("`S` must be known, finite and nonnegative in this I1 structure.", call. = FALSE)
+    stop("`S` must be known, finite and nonnegative in the exposure-state object.", call. = FALSE)
   }
   if (!is.numeric(threshold) || length(threshold) != 1L || !is.finite(threshold) || threshold < 0) {
     stop("`threshold` must be one finite nonnegative number.", call. = FALSE)

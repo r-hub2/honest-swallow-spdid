@@ -13,7 +13,7 @@ plot_exposure_map(object, geometry = NULL, geometry_id = NULL,
 \item{type}{One of \code{"exposure"}, \code{"states"}, \code{"treatment"},
 \code{"connectivity"}, or \code{"support"}.}
 \item{time}{Single period to map for treatment/exposure/states; required for multi-period designs.}
-\item{values}{For support maps, an explicitly supplied named finite numeric vector; automatic identifying support is scheduled for I3.}
+\item{values}{For support maps, an explicitly supplied named finite numeric vector; the function never computes or selects identifying support automatically.}
 \item{draw}{Draw the static map immediately (TRUE) or only return the joined data.}
 \item{main}{Optional map title.}
 }

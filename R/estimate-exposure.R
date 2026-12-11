@@ -6,7 +6,7 @@
 #' @description Fits exactly one explicitly selected static model using
 #'   `fixest::feols`. Does not choose models, change W, or infer controls.
 #'   Coefficients and the actually used sample are returned; inference,
-#'   Wald tests and compound effects belong to Gate I5.
+#'   Use `exposure_inference()`, `exposure_tests()` and `exposure_effects()` for inference and conditional effects.
 #' @param design `exposure_design` with exposure attached via `add_exposure()`.
 #' @param outcome Name of a finite numeric outcome column in `design$data`.
 #' @param model Explicit choice: `no_exposure`, `restricted`, `unrestricted`.
@@ -22,13 +22,13 @@
 #'   names `D`, `S`, `DS`, `US` and `controls` as applicable. `sample_rows`
 #'   are indices of `design$data`; `sample_keys` records the physical IDs
 #'   and periods in their original order. `effects` and `inference` are empty
-#'   pending I5.
+#'   until inference or conditional effects are explicitly requested.
 #' @export
 estimate_exposure <- function(design, outcome, model, fixed_effects,
                               controls = character(), sample = NULL,
                               weights = NULL) {
   if (!requireNamespace("fixest", quietly = TRUE)) {
-    stop("Gate I4 estimation requires the optional package `fixest`.",
+    stop("`estimate_exposure()` requires the optional package `fixest`.",
          call. = FALSE)
   }
   if (missing(model)) {
@@ -52,7 +52,7 @@ estimate_exposure <- function(design, outcome, model, fixed_effects,
   }
   nm <- unique(c(spec$outcome, spec$controls, spec$fixed_effects))
   if (any(grepl("`", nm, fixed = TRUE))) {
-    stop("Column names containing backticks are not supported in I4.",
+    stop("Column names containing backticks are not supported by `estimate_exposure()`.",
          call. = FALSE)
   }
   d <- design$data
@@ -112,7 +112,7 @@ estimate_exposure <- function(design, outcome, model, fixed_effects,
   reserved <- c(".spdid_i4_D", ".spdid_i4_S", ".spdid_i4_DS",
                 ".spdid_i4_US", ".spdid_i4_weight")
   if (any(reserved %in% names(d))) {
-    stop("Reserved I4 internal names already exist in data: ",
+    stop("Reserved estimator-internal column names already exist in data: ",
          paste(intersect(reserved, names(d)), collapse = ", "), call. = FALSE)
   }
   dat <- as.data.frame(d[sel, , drop = FALSE])
@@ -147,7 +147,7 @@ estimate_exposure <- function(design, outcome, model, fixed_effects,
   n_fit <- stats::nobs(mod)
   if (n_fit != length(sel)) {
     stop("fixest dropped ", length(sel) - n_fit,
-         " observations (e.g. singleton fixed effects). I4 forbids silent sample changes.",
+         " observations (e.g. singleton fixed effects); `estimate_exposure()` forbids silent sample changes.",
          call. = FALSE)
   }
   b <- stats::coef(mod)
@@ -183,7 +183,7 @@ estimate_exposure <- function(design, outcome, model, fixed_effects,
                       n_physical_units = length(unique(keys$unit_id)),
                       n_periods = length(unique(keys$period)),
                       collinear_terms = character(),
-                      note = "Sample and full-rank regressors checked; I5 owns inference.")
+                      note = "Sample and full-rank regressors checked; use exposure_inference() for inference.")
   .new_exposure_fit(
     design = design, specification = ss, estimation = estimation,
     effects = list(), inference = list(), diagnostics = diagnostics,

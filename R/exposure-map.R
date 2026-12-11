@@ -15,7 +15,7 @@
 #' @param justification Nonempty substantive justification of the mechanism.
 #' @param direction Only `"receiver_from_source"` supported.
 #' @param self_exposure Only `"forbid"` supported.
-#' @param time Fixed W only (must be NULL in I2-02).
+#' @param time Fixed W only (must be NULL).
 #' @param parameters,provenance Optional metadata lists.
 #' @param geometry Optional sf object or SHP/GPKG/GeoJSON/KML/KMZ/ZIP path.
 #' @param geometry_id Unique geometry ID column for receivers.
@@ -49,7 +49,7 @@ exposure_map <- function(W = NULL, receiver_ids = NULL, source_ids = NULL,
   .spdid_scalar_string(justification, "justification")
   .spdid_scalar_choice(normalization, c("row", "none"), "normalization")
   if (!is.null(time)) {
-    stop("Time-varying matrices are not implemented in Gate I2-02; supply fixed W.",
+    stop("Time-varying weight matrices are not supported; supply a fixed W.",
          call. = FALSE)
   }
   if (!is.list(parameters)) stop("`parameters` must be a list.", call. = FALSE)
